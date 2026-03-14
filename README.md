@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Helix RiskOps
 
-## Getting Started
+Helix RiskOps is a demo-ready RiskOps Intelligence Platform for insurance carriers and MGAs. It combines AI-assisted underwriting, workflow automation, portfolio analytics, document processing, configurable rules, and full auditability in a modern Next.js SaaS application.
 
-First, run the development server:
+## Stack
+
+- Next.js App Router
+- TypeScript
+- Tailwind CSS
+- ShadCN-style component primitives
+- TanStack Query
+- Supabase-ready backend integration layer
+- REST API routes
+- FastAPI microservice for AI scoring simulation
+
+## What the app includes
+
+- Landing page with role-based demo access
+- Underwriter dashboard
+- Application intake workflow
+- Application review and decision engine
+- Risk analysis workspace
+- Portfolio dashboard
+- Rule builder
+- Reports and analytics
+- Admin settings, model registry, and integrations
+- Authenticated REST endpoints for the main platform resources
+- Supabase schema for production persistence
+- FastAPI service for scoring, fraud, claim prediction, and document analysis
+
+## API surface
+
+All API routes are mounted under `/api`:
+
+- `/api/auth`
+- `/api/applications`
+- `/api/policies`
+- `/api/risk-scoring`
+- `/api/underwriters`
+- `/api/workflows`
+- `/api/documents`
+- `/api/rules`
+- `/api/analytics`
+- `/api/reports`
+- `/api/integrations`
+- `/api/notifications`
+- `/api/audit`
+- `/api/admin`
+- `/api/models`
+- `/api/decisions`
+
+The current implementation uses an authenticated in-memory demo store for instant usability. The `supabase/schema.sql` file provides the persistence model to move the same platform into Supabase/Postgres.
+
+## Local setup
+
+1. Install dependencies.
+
+```bash
+npm install
+```
+
+2. Create environment variables.
+
+```bash
+cp .env.example .env.local
+```
+
+3. Start the Next.js app.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Optional: run the FastAPI scoring service.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd services/risk-scoring
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8001
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+5. Open the app and launch a demo session from the landing page.
 
-## Learn More
+## Supabase setup
 
-To learn more about Next.js, take a look at the following resources:
+1. Create a Supabase project.
+2. Apply `supabase/schema.sql` in the SQL editor.
+3. Add the project URL and keys to `.env.local`.
+4. Replace the demo store with Supabase queries in the route handlers or service layer when moving beyond the hackathon build.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Vercel
 
-## Deploy on Vercel
+1. Import the project into Vercel.
+2. Set:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `RISK_SERVICE_URL`
+   - `OPENAI_API_KEY` if you want to swap the simulated analyzer for a live LLM workflow
+3. Deploy.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### FastAPI service
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy `services/risk-scoring` to Fly.io, Railway, Render, or another small Python runtime and point `RISK_SERVICE_URL` at it.
+
+## Demo flow
+
+1. Submit an application from `/applications/new`.
+2. The platform scores risk automatically and assigns a queue priority.
+3. Review the application detail page for explainable AI output and fraud indicators.
+4. Upload a document excerpt to trigger AI extraction.
+5. Approve, reject, or request more information and inspect the audit trail.
+6. Watch portfolio and reporting pages reflect the portfolio view.
