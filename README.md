@@ -1,5 +1,7 @@
 # Helix RiskOps
 
+Deployment-safe project name: `helix-riskops-demo`
+
 Helix RiskOps is a demo-ready RiskOps Intelligence Platform for insurance carriers and MGAs. It combines AI-assisted underwriting, workflow automation, portfolio analytics, document processing, configurable rules, and full auditability in a modern Next.js SaaS application.
 
 ## Stack
@@ -95,13 +97,14 @@ uvicorn main:app --reload --port 8001
 ### Vercel
 
 1. Import the project into Vercel.
-2. Set:
+2. Use the project name `helix-riskops-demo` when prompted, or run `vercel --name helix-riskops-demo`.
+3. Set:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY`
    - `RISK_SERVICE_URL`
    - `OPENAI_API_KEY` if you want to swap the simulated analyzer for a live LLM workflow
-3. Deploy.
+4. Deploy.
 
 ### FastAPI service
 

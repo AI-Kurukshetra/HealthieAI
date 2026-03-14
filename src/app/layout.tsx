@@ -20,7 +20,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Helix RiskOps",
+  title: "Helix RiskOps Demo",
   description:
     "RiskOps Intelligence Platform for insurance carriers and MGAs to automate underwriting, risk assessment, and portfolio analytics.",
 };
